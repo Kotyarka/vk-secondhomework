@@ -3,6 +3,7 @@
     <string name="gallery_source">Wikimedia Commons</string>
     <string name="photos">Фотографии</string>
     <string name="gifs">GIF</string>
+    <string name="back">Назад</string>
     <string name="retry">Повторить</string>
     <string name="initial_error">Не удалось загрузить галерею</string>
     <string name="pagination_error">Не удалось загрузить следующую страницу</string>

@@ -58,7 +58,7 @@ import com.example.hw2.data.GalleryImage
 @Composable
 internal fun GalleryScreen(
     viewModel: GalleryViewModel,
-    onImageClick: (Int) -> Unit,
+    onImageClick: (GalleryImage) -> Unit,
     onSourceClick: (String) -> Unit
 ) {
     val collection by viewModel.selected.collectAsStateWithLifecycle()
@@ -124,7 +124,7 @@ private fun GalleryFeed(
     feed: GalleryFeedState,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
-    onImageClick: (Int) -> Unit,
+    onImageClick: (GalleryImage) -> Unit,
     onSourceClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -164,7 +164,7 @@ private fun GalleryFeed(
         items(feed.images, key = { it.id }) { image ->
             GalleryCard(
                 image = image,
-                onClick = { onImageClick(image.position) },
+                onClick = { onImageClick(image) },
                 onSourceClick = { onSourceClick(image.sourceUrl) }
             )
         }
@@ -208,7 +208,12 @@ private fun GalleryCard(
         color = MaterialTheme.colorScheme.surfaceContainer
     ) {
         Column {
-            GalleryImageContent(image, description, onClick)
+            GalleryImageContent(
+                imageUrl = image.imageUrl,
+                description = description,
+                modifier = Modifier.fillMaxWidth().aspectRatio(image.width.toFloat() / image.height),
+                onClick = onClick
+            )
             Row(
                 modifier = Modifier.fillMaxWidth().padding(start = dimensionResource(R.dimen.grid_gap)),
                 verticalAlignment = Alignment.CenterVertically,
@@ -237,26 +242,29 @@ private fun GalleryCard(
 private enum class ImageState { LOADING, SUCCESS, ERROR }
 
 @Composable
-private fun GalleryImageContent(image: GalleryImage, description: String, onClick: () -> Unit) {
-    var attempt by remember(image.id) { mutableIntStateOf(0) }
-    var state by remember(image.id, attempt) { mutableStateOf(ImageState.LOADING) }
-    val interaction = if (state == ImageState.SUCCESS) {
+internal fun GalleryImageContent(
+    imageUrl: String,
+    description: String,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null
+) {
+    var attempt by remember(imageUrl) { mutableIntStateOf(0) }
+    var state by remember(imageUrl, attempt) { mutableStateOf(ImageState.LOADING) }
+    val interaction = if (state == ImageState.SUCCESS && onClick != null) {
         Modifier.clickable(role = Role.Button, onClick = onClick)
     } else {
         Modifier
     }
 
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .aspectRatio(image.width.toFloat() / image.height)
+        modifier = modifier
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .then(interaction),
         contentAlignment = Alignment.Center
     ) {
         key(attempt) {
             AsyncImage(
-                model = image.imageUrl,
+                model = imageUrl,
                 contentDescription = description,
                 modifier = Modifier.matchParentSize(),
                 contentScale = ContentScale.Fit,
