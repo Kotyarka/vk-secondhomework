@@ -1,0 +1,12 @@
+<resources>
+    <color name="gallery_primary">#C5D6B6</color>
+    <color name="gallery_on_primary">#273222</color>
+    <color name="gallery_surface">#151A14</color>
+    <color name="gallery_on_surface">#EBEEE4</color>
+    <color name="gallery_container">#242C23</color>
+    <color name="gallery_placeholder">#30392E</color>
+    <color name="gallery_selected">#3C4B35</color>
+    <color name="gallery_on_selected">#E0EFD4</color>
+    <color name="gallery_muted">#B7C2B2</color>
+    <color name="gallery_outline">#3F493D</color>
+</resources>

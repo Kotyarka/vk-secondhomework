@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Галерея</string>
+    <string name="gallery_source">Wikimedia Commons</string>
+    <string name="photos">Фотографии</string>
+    <string name="gifs">GIF</string>
+    <string name="retry">Повторить</string>
+    <string name="initial_error">Не удалось загрузить галерею</string>
+    <string name="pagination_error">Не удалось загрузить следующую страницу</string>
+    <string name="empty_collection">В этой подборке пока нет изображений</string>
+    <string name="image_description">Изображение №%1$d. %2$s</string>
+    <string name="open_source">Открыть источник изображения</string>
+    <string name="source_error">Не удалось открыть источник</string>
+    <string name="notification_channel">Выбранные изображения</string>
+    <string name="notification_title">Изображение выбрано</string>
+    <string name="image_number">Изображение №%1$d в ленте</string>
+    <string name="commons_base_url" translatable="false">https://commons.wikimedia.org/</string>
+    <string name="commons_user_agent" translatable="false">GalleryHW2/1.0 (Android educational gallery; com.example.hw2)</string>
+    <string name="commons_photo_category" translatable="false">Category:Featured pictures on Wikimedia Commons</string>
+    <string name="commons_gif_category" translatable="false">Category:Featured animations</string>
+</resources>

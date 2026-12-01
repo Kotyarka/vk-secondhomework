@@ -1,0 +1,10 @@
+<resources>
+    <dimen name="screen_padding">18dp</dimen>
+    <dimen name="grid_gap">12dp</dimen>
+    <dimen name="small_gap">8dp</dimen>
+    <dimen name="card_min_width">148dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_spinner">24dp</dimen>
+    <dimen name="card_spinner_stroke">2dp</dimen>
+    <dimen name="pagination_spinner">28dp</dimen>
+</resources>
